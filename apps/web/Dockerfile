@@ -1,4 +1,4 @@
-FROM node:22-alpine AS deps
+FROM node:26-alpine AS deps
 WORKDIR /app
 
 COPY package.json package-lock.json ./
@@ -6,7 +6,7 @@ COPY packages/shared-types/package.json ./packages/shared-types/
 COPY apps/web/package.json ./apps/web/
 RUN npm ci --workspace=@openpulse/shared-types --workspace=@openpulse/web --include-workspace-root
 
-FROM node:22-alpine AS builder
+FROM node:26-alpine AS builder
 WORKDIR /app
 
 ARG NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
@@ -20,7 +20,7 @@ COPY apps/web ./apps/web
 
 RUN npm --workspace=@openpulse/shared-types run build && npm --workspace=@openpulse/web run build
 
-FROM node:22-alpine AS runner
+FROM node:26-alpine AS runner
 WORKDIR /app
 
 ENV NODE_ENV=production \
