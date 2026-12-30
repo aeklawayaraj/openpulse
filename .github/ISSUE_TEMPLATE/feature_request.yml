@@ -1,0 +1,42 @@
+name: Feature Request
+description: Propose a practical improvement aligned with OpenPulse's maintainer-focused scope.
+title: "[Feature]: "
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem statement
+      description: What maintainer or contributor workflow is missing or harder than it should be?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the smallest maintainable change that solves the problem (no unnecessary abstractions or fake data).
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Primary area
+      options:
+        - Backend API / Persistence
+        - GitHub Telemetry
+        - Health Scoring / Recommendations
+        - Frontend Dashboard / Accessibility
+        - Developer Experience / DevOps
+        - Documentation
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered or trade-offs
+      description: Mention GitHub API rate-limit, privacy, or complexity implications if applicable.
+    validations:
+      required: false

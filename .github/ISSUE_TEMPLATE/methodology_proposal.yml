@@ -1,0 +1,47 @@
+name: Methodology Proposal
+description: Suggest changes to scoring formulas, weights, sampling windows, or recommendation rules.
+title: "[Methodology]: "
+labels: ["methodology", "needs-discussion"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Every change to weights, thresholds, or formulas requires incrementing `METHODOLOGY_VERSION`, updating `docs/health-scoring.md`, and recording the change in `CHANGELOG.md`.
+
+  - type: dropdown
+    id: dimension
+    attributes:
+      label: Affected dimension or rule
+      options:
+        - Maintenance Activity (M)
+        - Contributor Diversity (C)
+        - Issue Management (I)
+        - PR Responsiveness (P)
+        - Missing-data / Renormalization rules
+        - Recommendation rules
+    validations:
+      required: true
+
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Rationale & bias check
+      description: Explain why the current heuristic is misleading or incomplete, and what new bias the proposed rule might introduce.
+    validations:
+      required: true
+
+  - type: textarea
+    id: calculation
+    attributes:
+      label: Proposed formula, thresholds, and missing-data behavior
+      description: Specify exact control points, minimum sample sizes, and how unavailable telemetry should be handled (never treat insufficient data as 0).
+    validations:
+      required: true
+
+  - type: textarea
+    id: api_cost
+    attributes:
+      label: GitHub API quota impact
+      description: How many additional API calls per repository analysis would this require?
+    validations:
+      required: true

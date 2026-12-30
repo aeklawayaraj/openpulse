@@ -1,0 +1,21 @@
+{
+  "name": "openpulse",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Open-source repository health analytics platform",
+  "workspaces": [
+    "apps/web",
+    "packages/shared-types"
+  ],
+  "scripts": {
+    "dev:web": "npm --workspace @openpulse/web run dev",
+    "build": "npm --workspace @openpulse/shared-types run build && npm --workspace @openpulse/web run build",
+    "lint": "npm --workspace @openpulse/web run lint",
+    "typecheck": "npm --workspace @openpulse/shared-types run typecheck && npm --workspace @openpulse/web run typecheck",
+    "test:web": "npm --workspace @openpulse/web run test",
+    "test:e2e": "npm --workspace @openpulse/web run test:e2e"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

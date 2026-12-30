@@ -1,0 +1,59 @@
+name: Bug Report
+description: Report reproducible unexpected behavior in the API, scoring engine, or dashboard.
+title: "[Bug]: "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a bug in OpenPulse. Please do **not** include secrets, tokens, or `.env` files.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area
+      options:
+        - apps/api (backend / FastAPI)
+        - apps/api (GitHub integration)
+        - apps/api (scoring / recommendations)
+        - apps/api (database / Alembic migrations)
+        - apps/web (frontend / UI / charts)
+        - Docker / Compose / CI
+        - Documentation
+    validations:
+      required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and how it differs from expected behavior.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Run ...
+        2. Submit URL ...
+        3. Observe ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include OS, Python/Node version, database (PostgreSQL/SQLite), and whether Docker was used.
+    validations:
+      required: false
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs or response payload (redacted)
+      render: text
+    validations:
+      required: false

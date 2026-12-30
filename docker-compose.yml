@@ -1,0 +1,61 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-openpulse}
+      POSTGRES_USER: ${POSTGRES_USER:-openpulse}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_local_dev}
+    volumes:
+      - openpulse_pgdata:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-openpulse} -d ${POSTGRES_DB:-openpulse}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: ./apps/api
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-openpulse}:${POSTGRES_PASSWORD:-change_me_local_dev}@postgres:5432/${POSTGRES_DB:-openpulse}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+      GITHUB_TIMEOUT_SECONDS: ${GITHUB_TIMEOUT_SECONDS:-15.0}
+      GITHUB_MAX_RETRIES: ${GITHUB_MAX_RETRIES:-2}
+      GITHUB_MAX_CONTRIBUTOR_PAGES: ${GITHUB_MAX_CONTRIBUTOR_PAGES:-2}
+      GITHUB_MAX_ISSUE_PAGES: ${GITHUB_MAX_ISSUE_PAGES:-2}
+      GITHUB_MAX_PR_PAGES: ${GITHUB_MAX_PR_PAGES:-2}
+      GITHUB_MAX_PR_REVIEW_LOOKUPS: ${GITHUB_MAX_PR_REVIEW_LOOKUPS:-5}
+      ANALYSIS_CACHE_TTL_SECONDS: ${ANALYSIS_CACHE_TTL_SECONDS:-600}
+      ANALYSIS_WINDOW_DAYS: ${ANALYSIS_WINDOW_DAYS:-90}
+    ports:
+      - "8000:8000"
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://localhost:8000}
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      # NEXT_PUBLIC_API_BASE_URL is baked at image build time via build.args above.
+      NODE_ENV: production
+    ports:
+      - "3000:3000"
+
+volumes:
+  openpulse_pgdata:
